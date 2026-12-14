@@ -224,3 +224,6 @@ __marimo__/
 
 # Database files
 *.db
+
+# Exported reports
+exports/

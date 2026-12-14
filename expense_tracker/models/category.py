@@ -1,12 +1,8 @@
 """Category model."""
-from dataclasses import dataclass
 
 
-@dataclass
 class Category:
-    name: str
-    monthly_budget: float = 0
-    id: int | None = None
-
-    def remaining(self, spent: float) -> float:
-        return self.monthly_budget - spent
+    def __init__(self, name, monthly_budget=0, id=None):
+        self.id = id
+        self.name = name
+        self.monthly_budget = monthly_budget
