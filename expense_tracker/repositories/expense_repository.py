@@ -4,6 +4,15 @@ from ..models import Expense
 
 
 class ExpenseRepository:
+    def add(self, expense):
+        connection = get_connection()
+        connection.execute(
+            "INSERT INTO expenses (category_id, amount, description, date) VALUES (?, ?, ?, ?)",
+            (expense.category_id, expense.amount, expense.description, expense.date),
+        )
+        connection.commit()
+        connection.close()
+
     def get_all(self):
         connection = get_connection()
         rows = connection.execute(
